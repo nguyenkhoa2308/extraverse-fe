@@ -1,26 +1,845 @@
 @import "tailwindcss";
 
+/* SVN Gotham Font */
+@font-face {
+  font-family: "SVN Gotham";
+  src: url("/fonts/svn-gotham_regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gotham";
+  src: url("/fonts/svn-gotham_book.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gotham";
+  src: url("/fonts/svn-gotham_bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SVN Gotham";
+  src: url("/fonts/svn-gotham_black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f7f7;
+  --foreground: #222;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --card-bg-hover: #f0f0f0;
+  --border-color: #e5e5e5;
+  --text-muted: #666;
+  --main-color: #133e87;
+  --input-bg: #e6efff;
+  --input-text: #133e87;
+  --input-border: transparent;
+  --icon-color: #133e87;
+  --font-svn-gotham: "SVN Gotham", Arial, Helvetica, sans-serif;
+}
+
+.dark {
+  --background: #131c27;
+  --foreground: #d2d2d2;
+  --text-color: #d2d2d2;
+  --card-bg: #1e2a38;
+  --card-bg-hover: #253344;
+  --border-color: #374151;
+  --text-muted: #9ca3af;
+  --input-bg: #1e293c;
+  --input-text: #eef4ff;
+  --input-border: #2b4992;
+  --icon-color: #b7c3e0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-main: var(--main-color);
+  --color-muted: var(--text-muted);
+  --color-card-bg: var(--card-bg);
+  --color-card-bg-hover: var(--card-bg-hover);
+  --color-border: var(--border-color);
+  --color-input-bg: var(--input-bg);
+  --color-input-text: var(--input-text);
+  --color-input-border: var(--input-border);
+  --color-icon: var(--icon-color);
+  --font-sans: var(--font-svn-gotham);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   GLOBAL SMOOTH THEME TRANSITION
+   ============================================ */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "SVN Gotham", Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth theme transition - only target specific properties */
+html.theme-transition {
+  /* Use color-scheme for instant base change */
+  transition: none;
+}
+
+/* Only transition main containers - not all elements */
+html.theme-transition body,
+html.theme-transition header,
+html.theme-transition main,
+html.theme-transition footer,
+html.theme-transition section,
+html.theme-transition nav,
+html.theme-transition .container {
+  transition: background-color 0.35s ease-out, color 0.35s ease-out;
+}
+
+/* Cards and interactive elements */
+html.theme-transition [class*="card"],
+html.theme-transition [class*="btn"],
+html.theme-transition button,
+html.theme-transition a,
+html.theme-transition input,
+html.theme-transition .bg-card-bg,
+html.theme-transition .bg-background {
+  transition: background-color 0.35s ease-out, color 0.35s ease-out,
+    border-color 0.35s ease-out;
+}
+
+/* Text elements */
+html.theme-transition h1,
+html.theme-transition h2,
+html.theme-transition h3,
+html.theme-transition p,
+html.theme-transition span,
+html.theme-transition .text-main,
+html.theme-transition .text-foreground,
+html.theme-transition .text-muted {
+  transition: color 0.35s ease-out;
+}
+
+/* SVG icons */
+html.theme-transition svg {
+  transition: fill 0.35s ease-out, stroke 0.35s ease-out;
+}
+
+/* Exclude heavy elements from transition */
+html.theme-transition img,
+html.theme-transition video,
+html.theme-transition .splide__track,
+html.theme-transition .splide__list,
+html.theme-transition .splide__slide {
+  transition: none !important;
+}
+
+/* ============================================
+   GPU ACCELERATED ANIMATIONS
+   ============================================ */
+.gpu-accelerate {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ============================================
+   DARK MODE TOGGLE SLIDER
+   ============================================ */
+.toggle-slider {
+  transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: left, transform;
+}
+
+.toggle-slider:hover {
+  transform: scale(1.05);
+}
+
+.toggle-btn {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toggle-btn:hover {
+  box-shadow: 0 0 0 4px rgba(19, 62, 135, 0.15);
+}
+
+.dark .toggle-btn:hover {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   CAROUSEL/SLIDER BUTTONS
+   ============================================ */
+.slide-btn {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.slide-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.slide-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   HERO SLIDER STYLES
+   ============================================ */
+.hero-slider .splide__arrow {
+  background: transparent;
+  border: 2px solid var(--main-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease, background-color 0.3s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.hero-slider:hover .splide__arrow {
+  opacity: 1;
+}
+
+.hero-slider .splide__arrow:hover {
+  background: var(--main-color);
+  transform: scale(1.1);
+}
+
+.hero-slider .splide__arrow:active {
+  transform: scale(0.95);
+}
+
+.hero-slider .splide__arrow:hover svg {
+  fill: #fff;
+}
+
+.hero-slider .splide__arrow--prev {
+  left: 20px;
+}
+
+.hero-slider .splide__arrow--next {
+  right: 20px;
+}
+
+.hero-slider .splide__arrow svg {
+  fill: var(--main-color);
+  width: 16px;
+  height: 16px;
+  transition: fill 0.3s ease;
+}
+
+/* Slide images - smooth transitions */
+.hero-slider .slide-img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.hero-slider .slide-img-left {
+  transform: rotate(-6deg);
+}
+
+.hero-slider .slide-img-center {
+  transform: rotate(0deg);
+}
+
+.hero-slider .slide-img-right {
+  transform: rotate(6deg);
+}
+
+.hero-slider .slide-img-wrapper:hover .slide-img {
+  transform: scale(1.03);
+}
+
+.hero-slider .slide-img-wrapper:hover .slide-img-left {
+  transform: rotate(-4deg) scale(1.03);
+}
+
+.hero-slider .slide-img-wrapper:hover .slide-img-right {
+  transform: rotate(4deg) scale(1.03);
+}
+
+/* Slide entrance animations - GPU accelerated */
+.hero-slider .mb-left {
+  opacity: 0;
+  animation: slideInLeft 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.1s;
+  will-change: transform, opacity;
+}
+
+.hero-slider .mb-mid {
+  opacity: 0;
+  animation: slideInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.hero-slider .mb-right {
+  opacity: 0;
+  animation: slideInRight 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.1s;
+  will-change: transform, opacity;
+}
+
+.hero-slider .sm-tag {
+  opacity: 0;
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-40px) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(40px) rotate(6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Hide scrollbar but allow scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   LINE CLAMP UTILITIES
+   ============================================ */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   MANGA CARD HOVER EFFECTS
+   ============================================ */
+.manga-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.manga-card:hover {
+  transform: translateY(-4px);
+}
+
+.manga-card .manga-poster {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.manga-card:hover .manga-poster {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   TOP TRENDING SLIDER
+   ============================================ */
+.top-trending .splide__arrow {
+  background: transparent;
+  border: 2px solid var(--main-color);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  opacity: 1;
+  transition: background-color 0.3s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  top: -50px;
+  will-change: transform;
+}
+
+.top-trending .splide__arrow--prev {
+  left: auto;
+  right: 50px;
+}
+
+.top-trending .splide__arrow--next {
+  right: 0;
+}
+
+.top-trending .splide__arrow:hover {
+  background: var(--main-color);
+  transform: scale(1.1);
+}
+
+.top-trending .splide__arrow:active {
+  transform: scale(0.95);
+}
+
+.top-trending .splide__arrow:hover svg {
+  fill: #fff;
+}
+
+.top-trending .splide__arrow svg {
+  fill: var(--main-color);
+  width: 14px;
+  height: 14px;
+  transition: fill 0.3s ease;
+}
+
+/* ============================================
+   RANK SVG NUMBERS
+   ============================================ */
+.rank-number-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-svg {
+  width: auto;
+  height: 70px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.rank-svg path {
+  stroke: var(--main-color);
+  fill: transparent;
+  transition: fill 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trending-item:hover .rank-svg {
+  transform: scale(1.05);
+}
+
+.trending-item:hover .rank-svg path {
+  fill: var(--main-color);
+}
+
+/* Rank 1 - Gold */
+.trending-item[data-rank="1"] .rank-svg path {
+  stroke: #ffd35a;
+}
+.trending-item[data-rank="1"]:hover .rank-svg path {
+  fill: #ffd35a;
+}
+
+/* Rank 2 - Orange */
+.trending-item[data-rank="2"] .rank-svg path {
+  stroke: #df7861;
+}
+.trending-item[data-rank="2"]:hover .rank-svg path {
+  fill: #df7861;
+}
+
+/* Rank 3 - Blue */
+.trending-item[data-rank="3"] .rank-svg path {
+  stroke: #596fb7;
+}
+.trending-item[data-rank="3"]:hover .rank-svg path {
+  fill: #596fb7;
+}
+
+/* Rank 4-7 - Main color */
+.trending-item[data-rank="4"] .rank-svg path,
+.trending-item[data-rank="5"] .rank-svg path,
+.trending-item[data-rank="6"] .rank-svg path,
+.trending-item[data-rank="7"] .rank-svg path {
+  stroke: var(--main-color);
+}
+
+.trending-item[data-rank="4"]:hover .rank-svg path,
+.trending-item[data-rank="5"]:hover .rank-svg path,
+.trending-item[data-rank="6"]:hover .rank-svg path,
+.trending-item[data-rank="7"]:hover .rank-svg path {
+  fill: var(--main-color);
+}
+
+/* ============================================
+   LATEST UPDATES SLIDER
+   ============================================ */
+.latest-updates .splide__arrow {
+  background: transparent;
+  border: 2px solid var(--main-color);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  opacity: 1;
+  transition: background-color 0.3s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  top: -50px;
+  will-change: transform;
+}
+
+.latest-updates .splide__arrow--prev {
+  left: auto;
+  right: 50px;
+}
+
+.latest-updates .splide__arrow--next {
+  right: 0;
+}
+
+.latest-updates .splide__arrow:hover {
+  background: var(--main-color);
+  transform: scale(1.1);
+}
+
+.latest-updates .splide__arrow:active {
+  transform: scale(0.95);
+}
+
+.latest-updates .splide__arrow:hover svg {
+  fill: #fff;
+}
+
+.latest-updates .splide__arrow svg {
+  fill: var(--main-color);
+  width: 14px;
+  height: 14px;
+  transition: fill 0.3s ease;
+}
+
+/* ============================================
+   BUTTON & LINK HOVER EFFECTS
+   ============================================ */
+.btn-hover {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(19, 62, 135, 0.25);
+}
+
+.btn-hover:active {
+  transform: translateY(0);
+}
+
+.link-hover {
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+/* ============================================
+   TAB INDICATOR ANIMATION
+   ============================================ */
+.tab-indicator {
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: left, width;
+}
+
+/* ============================================
+   IMAGE LOADING PLACEHOLDER
+   ============================================ */
+.img-loading {
+  background: linear-gradient(
+    90deg,
+    var(--card-bg) 25%,
+    var(--card-bg-hover) 50%,
+    var(--card-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================
+   FOCUS STATES FOR ACCESSIBILITY
+   ============================================ */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================
+   MANGA THEME PAGE STYLES
+   ============================================ */
+
+/* Custom scrollbar for manga detail page */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--manga-primary, var(--main-color));
+  border-radius: 3px;
+  opacity: 0.5;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  opacity: 1;
+}
+
+/* Background element animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: var(--element-opacity, 0.15);
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: calc(var(--element-opacity, 0.15) * 1.2);
+  }
+}
+
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* Manga theme page cursor styles */
+.manga-theme-page {
+  cursor: auto;
+}
+
+/* Chapter list item hover effect */
+.manga-theme-page .chapter-item {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.manga-theme-page .chapter-item:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.dark .manga-theme-page .chapter-item:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Genre/Tag pill hover effects */
+.manga-theme-page a[href^="/the-loai"],
+.manga-theme-page a[href^="/tag"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manga-theme-page a[href^="/the-loai"]:hover,
+.manga-theme-page a[href^="/tag"]:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Action button ripple effect */
+.manga-theme-page button,
+.manga-theme-page a[class*="rounded-xl"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.manga-theme-page button::after,
+.manga-theme-page a[class*="rounded-xl"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.manga-theme-page button:active::after,
+.manga-theme-page a[class*="rounded-xl"]:active::after {
+  opacity: 1;
+  transform: scale(2);
+  transition: opacity 0s, transform 0s;
+}
+
+/* Poster shadow animation */
+.manga-theme-page .poster-wrapper {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.manga-theme-page .poster-wrapper:hover {
+  transform: translateY(-4px);
 }

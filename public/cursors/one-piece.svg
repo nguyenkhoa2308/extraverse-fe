@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Straw hat mini cursor -->
+  <ellipse cx="16" cy="22" rx="14" ry="4" fill="#F4A460" stroke="#D2691E" stroke-width="1"/>
+  <path d="M6 22 Q16 8 26 22" fill="#F5DEB3" stroke="#D2691E" stroke-width="1"/>
+  <rect x="5" y="18" width="22" height="3" fill="#DC143C"/>
+</svg>
